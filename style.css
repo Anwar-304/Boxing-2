@@ -1,0 +1,77 @@
+/* Simple styles to center canvas and give a ring-like feel */
+:root{
+  --bg: #0b1320;
+  --ring: #e9d8a6;
+  --wood: #8a6d42;
+}
+
+*{box-sizing:border-box; font-family: "Segoe UI", Roboto, Arial, sans-serif}
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(180deg, #071428 0%, #00121a 60%);
+  color:#fff;
+  padding:20px;
+}
+
+.game-wrap{
+  width:960px;
+  max-width:95%;
+  text-align:center;
+}
+
+canvas{
+  display:block;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #2b5f3b 0%, #1b3f29 100%);
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6), inset 0 0 40px rgba(255,255,255,0.02);
+  margin-bottom:10px;
+}
+
+/* Controls */
+.controls{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:8px;
+  color:#ddd;
+}
+.keys{font-size:14px}
+.buttons{display:flex; gap:8px;}
+button{
+  padding:8px 12px;
+  border-radius:6px;
+  border: none;
+  background: linear-gradient(180deg,#222 0%,#111 100%);
+  color:#fff;
+  cursor:pointer;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.5);
+}
+button:hover{opacity:0.95}
+
+/* Score */
+.scoreboard{
+  margin-top:6px;
+  font-size:22px;
+  font-weight:700;
+  color:#fff;
+}
+.scoreboard .vs{margin:0 14px; color:#ffeb99}
+
+/* Small instructions */
+.instructions{
+  color:#cfe8d6;
+  margin-top:8px;
+  font-size:13px;
+}
+
+/* Responsive */
+@media (max-width:640px){
+  .controls{flex-direction:column; align-items:center}
+  .buttons{width:100%; justify-content:center}
+}

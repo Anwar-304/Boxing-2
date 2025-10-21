@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pong Boxing — Red vs Green</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-wrap">
+    <h1>Pong Boxing — Red vs Green</h1>
+    <canvas id="game" width="900" height="520"></canvas>
+
+    <div class="controls">
+      <div class="keys">
+        <strong>Left boxer (Red):</strong> W / S
+      </div>
+      <div class="keys">
+        <strong>Right boxer (Green):</strong> ↑ / ↓
+      </div>
+      <div class="buttons">
+        <button id="startBtn">Start / Resume</button>
+        <button id="pauseBtn">Pause</button>
+        <button id="resetBtn">Reset</button>
+      </div>
+    </div>
+
+    <div class="scoreboard">
+      <span id="leftScore">0</span>
+      <span class="vs">—</span>
+      <span id="rightScore">0</span>
+    </div>
+
+    <p class="instructions">First to 5 knockdowns wins. This is a playful boxing-themed Pong — boxers and a referee are drawn on the ring.</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
