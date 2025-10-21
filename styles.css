@@ -1,0 +1,197 @@
+/* Simple boxing ring styling and characters */
+:root{
+  --ring-bg: #e6d6b8;
+  --rope: #a33;
+  --floor: #2e6b2e;
+  --shadow: rgba(0,0,0,0.25);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+  background: linear-gradient(180deg,#111 0%, #244 60%);
+  color:#fff;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.arena{
+  width:900px;
+  max-width:95vw;
+}
+
+.ring{
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.06), transparent 40%), var(--ring-bg);
+  border-radius:8px;
+  padding:28px;
+  position:relative;
+  height:420px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.5);
+  overflow:hidden;
+}
+
+/* ropes/edges */
+.ring::before, .ring::after{
+  content:"";
+  position:absolute;
+  left:30px; right:30px;
+  height:4px;
+  background:linear-gradient(90deg,#eee,#bbb);
+  top:72px;
+  opacity:0.35;
+}
+.ring::after{top:auto;bottom:72px}
+
+/* health panels */
+.health-panel{
+  position:absolute;
+  top:12px;
+  width:180px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  align-items:flex-start;
+}
+.left-panel{left:20px}
+.right-panel{right:20px;align-items:flex-end;text-align:right}
+
+.health-panel .name{font-weight:700;color:#222;background:#fff;padding:4px 8px;border-radius:6px;color:#111}
+.health-bar{
+  width:180px;
+  height:14px;
+  background:rgba(0,0,0,0.12);
+  border-radius:8px;
+  overflow:hidden;
+}
+.right-panel .health-bar{margin-left:auto}
+.health-fill{
+  height:100%;
+  background:linear-gradient(90deg,#f55,#c00);
+  width:100%;
+  transition:width 300ms linear, background 300ms;
+}
+
+/* boxers container */
+.boxers{position:relative;height:100%;display:block}
+
+/* boxer common */
+.boxer{
+  position:absolute;
+  bottom:48px;
+  width:120px;
+  height:220px;
+  transform-origin:center bottom;
+  transition:transform 200ms ease;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  z-index:3;
+}
+.boxer .head{
+  width:56px;height:56px;border-radius:50%;background:#f1c27d;border:3px solid #b07a54;box-shadow:inset -6px -6px 0 rgba(0,0,0,0.06);
+  position:absolute;top:22px;left:50%;transform:translateX(-50%);
+}
+.boxer .body{width:100%;height:160px;position:relative;display:flex;align-items:center;justify-content:center}
+.boxer .torso{width:70px;height:100px;background:#f3d2b1;border-radius:10px 10px 6px 6px;position:relative;display:flex;align-items:flex-end;justify-content:center}
+.boxer .shorts{width:78px;height:40px;border-radius:6px 6px 4px 4px;position:absolute;bottom:0}
+
+/* arms & gloves */
+.arm{position:absolute;top:80px;width:36px;height:90px;display:flex;align-items:flex-start;justify-content:center}
+.arm.left-arm{left:6px;transform-origin:top left}
+.arm.right-arm{right:6px;transform-origin:top right}
+.arm .glove{width:34px;height:34px;border-radius:50%;background:#c33;border:3px solid rgba(0,0,0,0.08);box-shadow:0 4px 0 rgba(0,0,0,0.15)}
+.boxer.green .arm .glove{background:#2aa14a}
+
+/* red boxer */
+.boxer.red{left:120px}
+.boxer.red .shorts{background:linear-gradient(180deg,#ff4b4b,#b82424)}
+.boxer.red .glove{background:#ff2b2b}
+
+/* green boxer */
+.boxer.green{right:120px;transform:scaleX(-1)}
+.boxer.green .shorts{background:linear-gradient(180deg,#39d37b,#0d7b3f)}
+.boxer.green .glove{background:#2aa14a}
+
+/* punch animation */
+.punch-fast{animation:punchMove .28s ease forwards}
+@keyframes punchMove{
+  0%{transform:translateX(0)}
+  50%{transform:translateX(-18px) translateY(-6px)}
+  100%{transform:translateX(0)}
+}
+.boxer.green.punch-fast{animation-name:punchMoveGreen}
+@keyframes punchMoveGreen{
+  0%{transform:scaleX(-1) translateX(0)}
+  50%{transform:scaleX(-1) translateX(18px) translateY(-6px)}
+  100%{transform:scaleX(-1) translateX(0)}
+}
+
+/* arm throwing punch (rotate) */
+.arm.punch{animation:armPunch .28s ease}
+@keyframes armPunch{0%{transform:rotate(0)}50%{transform:rotate(-40deg)}100%{transform:rotate(0)}}
+
+/* referee */
+.referee{
+  position:absolute;
+  bottom:68px;
+  left:50%;
+  transform:translateX(-50%);
+  width:100px;height:180px;
+  z-index:4;
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.referee .head{width:34px;height:34px;border-radius:50%;background:#f1c27d;border:2px solid #000;position:absolute;top:18px;left:50%;transform:translateX(-50%)}
+.referee .body{width:68px;height:120px;background:linear-gradient(#222,#111);border-radius:8px;position:relative;display:flex;align-items:flex-start;justify-content:space-between;padding:12px}
+.referee .arm{width:18px;height:64px;background:#222;border-radius:6px;position:relative;display:flex;align-items:flex-end;justify-content:center}
+.referee .hand{width:20px;height:20px;background:#f1c27d;border-radius:50%}
+
+/* referee raise */
+.referee.raise .arm.left{transform:translateY(-40px) rotate(-20deg)}
+.referee.raise .arm.right{transform:translateY(-40px) rotate(20deg)}
+
+/* center label */
+.center-mark{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  top:16px;
+  color:#222;
+  background:#fff;
+  padding:6px 12px;border-radius:20px;color:#111;font-weight:700;
+}
+
+/* controls */
+.controls{
+  margin-top:16px;
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.controls button{
+  background:#111;color:#fff;padding:10px 14px;border-radius:8px;border:0;cursor:pointer;
+  box-shadow:0 6px 0 rgba(0,0,0,0.3);
+}
+.controls button:disabled{opacity:0.5;cursor:not-allowed}
+.controls label{display:flex;align-items:center;gap:6px}
+.log{margin-left:12px;font-size:14px;color:#eee}
+
+/* knocked out */
+.ko {
+  animation:koShake .7s ease infinite;
+}
+@keyframes koShake{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+  100%{transform:translateY(0)}
+}
+
+/* smaller screens */
+@media (max-width:600px){
+  .ring{height:520px;padding:18px}
+  .boxer{width:90px;height:190px}
+  .health-panel{width:120px}
+}
